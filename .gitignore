@@ -1,0 +1,9 @@
+__pycache__/
+venv/
+.venv/
+.env
+.codio
+.guides/
+.settings
+backend/posts.json
+*.tmp

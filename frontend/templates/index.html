@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Posts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Blog Posts</h1>
+        <div class="input-field">
+            <input type="text" id="api-base-url" placeholder="Enter API Base URL" value="http://127.0.0.1:5002/api">
+            <button onclick="loadPosts()">Load Posts</button>
+        </div>
+        <div class="input-field">
+            <input type="search" id="search-term" placeholder="Search title, content, author or date"
+                   onkeydown="if (event.key === 'Enter') loadPosts()">
+            <select id="sort-field" onchange="loadPosts()" aria-label="Sort by">
+                <option value="">No sorting</option>
+                <option value="title">Title</option>
+                <option value="content">Content</option>
+                <option value="author">Author</option>
+                <option value="date">Date</option>
+            </select>
+            <select id="sort-direction" onchange="loadPosts()" aria-label="Sort direction">
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+            </select>
+        </div>
+        <div class="input-field">
+            <input type="text" id="post-title" placeholder="Enter Post Title">
+            <input type="text" id="post-content" placeholder="Enter Post Content">
+            <input type="text" id="post-author" placeholder="Author (optional)">
+            <input type="date" id="post-date" aria-label="Date (optional, defaults to today)">
+            <button onclick="addPost()">Add Post</button>
+        </div>
+        <p id="message" class="message" role="status"></p>
+        <div id="post-container">
+            <!-- Blog posts will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <script src="static/main.js"></script>
+</body>
+</html>
